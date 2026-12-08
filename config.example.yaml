@@ -1,0 +1,15 @@
+# Board names come from careers-page URLs:
+#   boards.greenhouse.io/<board>   jobs.lever.co/<board>
+sources:
+  greenhouse: [stripe]
+  lever: [spotify]
+
+filters:                 # case-insensitive substring match
+  include: [python, backend]   # any of these in title/description (empty = everything)
+  exclude: [clearance]         # any of these rejects the job
+  locations: []                # e.g. [remote, new york]
+  remote_only: false
+
+scan_interval_minutes: 10
+max_per_scan: 10                  # cap per scan; the rest post on the next scan
+skip_existing_on_first_scan: true # first time a board is seen, only record its jobs
